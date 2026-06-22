@@ -120,7 +120,9 @@ const CraftsmanProfile = () => {
             <h1 className="text-4xl font-black tracking-tight text-[var(--text-primary)] leading-tight">{craftsman.name}</h1>
             <div className="flex items-center gap-3 flex-wrap">
               <div className="bg-primary/10 text-primary px-3 py-1 rounded-xl text-sm font-black uppercase tracking-wider">
-                {demoData.crafts.find(c => c.id === craftsman.craftId)?.[lang === 'ar' ? 'nameAr' : 'nameEn']}
+                {lang === 'ar'
+                  ? (craftsman.craftNameAr || demoData.crafts.find(c => c.id === craftsman.craftId)?.nameAr)
+                  : (craftsman.craftNameEn || demoData.crafts.find(c => c.id === craftsman.craftId)?.nameEn)}
               </div>
               <span className="w-1.5 h-1.5 bg-slate-300 rounded-full opacity-50" />
               <span className="text-[var(--text-secondary)] font-bold text-sm flex items-center gap-1.5 opacity-70">
@@ -243,7 +245,9 @@ const CraftsmanProfile = () => {
                 </div>
                 <div className="mb-3 inline-flex items-center gap-2 bg-[var(--bg-color)] px-3 py-1.5 rounded-xl border border-[var(--border-color)] relative z-10">
                   <span className="text-sm font-black text-[var(--text-primary)]">
-                    {lang === 'ar' ? 'مهمة منجزة:' : 'Completed Task:'} {demoData.crafts.find(c => c.id === craftsman.craftId)?.[lang === 'ar' ? 'nameAr' : 'nameEn']}
+                    {lang === 'ar' ? 'مهمة منجزة:' : 'Completed Task:'} {lang === 'ar'
+                      ? (craftsman.craftNameAr || demoData.crafts.find(c => c.id === craftsman.craftId)?.nameAr)
+                      : (craftsman.craftNameEn || demoData.crafts.find(c => c.id === craftsman.craftId)?.nameEn)}
                   </span>
                   <span className="w-1 h-1 bg-slate-300 rounded-full" />
                   <span className="text-[10px] font-bold text-[var(--text-secondary)] opacity-80">

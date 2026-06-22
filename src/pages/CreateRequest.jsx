@@ -177,7 +177,9 @@ const CreateRequest = () => {
                             <h4 className="text-xl font-black text-[var(--text-primary)] truncate">{selectedCraftsman.name}</h4>
                             <div className="flex items-center gap-2 mt-1">
                                 <span className="px-2 py-0.5 bg-primary/10 text-primary font-black text-xs uppercase rounded-md">
-                                    {crafts.find(c => c.id === selectedCraftsman.craftId)?.[lang === 'ar' ? 'nameAr' : 'nameEn']}
+                                    {lang === 'ar'
+                                        ? (selectedCraftsman.craftNameAr || crafts.find(c => c.id === selectedCraftsman.craftId)?.nameAr)
+                                        : (selectedCraftsman.craftNameEn || crafts.find(c => c.id === selectedCraftsman.craftId)?.nameEn)}
                                 </span>
                             </div>
                         </div>

@@ -291,7 +291,9 @@ const OrderDetails = () => {
                   <div className="flex-1 space-y-0.5">
                     <h4 className="font-black text-xl text-[var(--text-primary)] leading-tight">{craftsman?.name}</h4>
                     <p className="text-sm font-bold text-primary uppercase tracking-widest opacity-80">
-                      {demoData.crafts.find(c => c.id === craftsman?.craftId)?.[lang === 'ar' ? 'nameAr' : 'nameEn']}
+                      {lang === 'ar'
+                        ? (craftsman?.craftNameAr || demoData.crafts.find(c => c.id === craftsman?.craftId)?.nameAr)
+                        : (craftsman?.craftNameEn || demoData.crafts.find(c => c.id === craftsman?.craftId)?.nameEn)}
                     </p>
                   </div>
                   <motion.button

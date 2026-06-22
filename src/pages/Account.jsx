@@ -132,7 +132,14 @@ const Account = ({ onLogout }) => {
 
                     <div className="mt-4 text-center space-y-1 pb-6">
                         <h2 className="text-3xl font-black text-[var(--text-primary)] tracking-tight">{user.name}</h2>
-                        <div className="flex items-center justify-center gap-3">
+                        <div className="flex flex-col items-center justify-center gap-2">
+                            {user.role === 'craftsman' && (
+                                <div className="px-3 py-1 bg-primary/10 text-primary rounded-xl text-xs font-black uppercase tracking-wider">
+                                    {lang === 'ar'
+                                        ? (user.craftNameAr || demoData.crafts.find(c => c.id === user.craftId)?.nameAr)
+                                        : (user.craftNameEn || demoData.crafts.find(c => c.id === user.craftId)?.nameEn)}
+                                </div>
+                            )}
                             <div className="flex items-center gap-1.5 text-[var(--text-secondary)] text-[10px] font-black uppercase tracking-widest opacity-60">
                                 <MapPin size={12} className="text-primary" /> {user.location}
                             </div>

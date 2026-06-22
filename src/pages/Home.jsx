@@ -131,7 +131,9 @@ const Home = () => {
                     <h5 className="font-black text-base text-[var(--text-primary)] truncate max-w-[180px]">{m.name}</h5>
                     <div className="flex items-center justify-center gap-2">
                       <span className="text-primary font-black text-xs uppercase tracking-wider bg-primary/10 px-2.5 py-1 rounded-lg">
-                        {crafts.find(c => c.id === m.craftId)?.[lang === 'ar' ? 'nameAr' : 'nameEn']}
+                        {lang === 'ar'
+                          ? (m.craftNameAr || crafts.find(c => c.id === m.craftId)?.nameAr)
+                          : (m.craftNameEn || crafts.find(c => c.id === m.craftId)?.nameEn)}
                       </span>
                       <div className="flex items-center gap-1 text-amber-500 font-black text-[10px]">
                         <Star size={12} fill="currentColor" /> {m.rating}
